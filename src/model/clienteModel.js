@@ -33,6 +33,23 @@ const clienteModel = {
             throw error;
         }
     },
+    buscarUm: async (idCliente) =>{
+        try {
+            const pool= await getConnection();
+
+            const querySQL = `SELECT * FROM clientes WHERE idCliente = @idCliente`;
+
+            const result = await pool
+                .request()
+                .input(`idCliente`, sql.UniqueIdentifier, idCliente)
+                .query(querySQL)
+
+            return result.recordset;
+        } catch (error) {
+            console.error(`Erro ao buscar o cliente`, error);
+            throw error;
+        }
+    },
 
     inserircliente: async (nome, cpf) => {
         try {
